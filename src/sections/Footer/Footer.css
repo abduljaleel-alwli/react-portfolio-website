@@ -1,0 +1,19 @@
+.footer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 15px;
+    background: var(--color-dark);
+    border-radius: 100px 100px 0px 0px;
+    color: var(--color-light);
+    z-index: 9999999999;
+}
+.footer p{
+    text-align: center;
+    color: var(--color-light);
+    padding: 5px;
+}
+.footer p span{
+    color: var(--color-primary);
+}
