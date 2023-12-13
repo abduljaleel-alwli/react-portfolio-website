@@ -1,23 +1,52 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useRef } from "react";
+import { useEffect } from "react";
 import "./Portfolio.css";
 
 const Portfolio = ({ Data, Category, FilterCategory }) => {
-  const Button = useRef(null);
-  const ShowMenu = () => {
-    Button.current.classList.toggle("active");
-  };
-
-  // function by active
-  const Active = useRef(null)
-  const FilterActive = () => {
-    Active.current.classList.toggle('active')
-  }
-  // Search by category
+  
+   // Search by category
   const OnFilter = (cat) => {
     FilterCategory(cat);
   };
 
+  useEffect(() => {
+    const select = document.querySelector("[data-select]");
+    const selectItems = document.querySelectorAll("[data-select-item]");
+    const selectValue = document.querySelector("[data-selecct-value]");
+    const filterItems = document.querySelectorAll("[data-filter-item]");
+
+    const dataFilterBtn = document.querySelector('[data-filter-btn]');
+    const dataFilterItem = document.querySelector('[data-filter-item]')
+
+    const elementToggleFunc = elem => elem.classList.toggle("active");
+    select.addEventListener("click", () => elementToggleFunc(select));
+    dataFilterBtn.addEventListener("click", () => elementToggleFunc(dataFilterItem));
+
+    const filterFunc = function (selectedValue) {
+      for (let i = 0; i < filterItems.length; i++) {
+        if (selectedValue === "all") {
+          filterItems[i].classList.add("active");
+          } else if (selectedValue === filterItems[i].dataset.category) {
+            filterItems[i].classList.add("active");
+          } else {
+            filterItems[i].classList.remove("active");
+          }
+        }
+    }
+
+    // add event in all select items
+    for (let i = 0; i < selectItems.length; i++) {
+      selectItems[i].addEventListener("click", function () {
+        let selectedValue = this.innerText.toLowerCase();
+        selectValue.innerText = this.innerText;
+        elementToggleFunc(select);
+        filterFunc(selectedValue);
+      });
+    }
+    
+
+  }, [])
+  
   return (
     <>
       {/* #PORTFOLIO */}
@@ -30,8 +59,8 @@ const Portfolio = ({ Data, Category, FilterCategory }) => {
             {Category.length ? (
               Category.map((i) => {
                 return (
-                  <li ref={Active} className="filter-item">
-                    <button onClick={() => (OnFilter(i) & FilterActive())} data-filter-btn>{i}</button>
+                  <li className="filter-item" data-filter-item>
+                    <button onClick={() => (OnFilter(i))} data-filter-btn>{i}</button>
                   </li>
                 );
               })
@@ -41,8 +70,6 @@ const Portfolio = ({ Data, Category, FilterCategory }) => {
           </ul>
           <div className="filter-select-box">
             <button
-              onClick={ShowMenu}
-              ref={Button}
               className="filter-select"
               data-select
             >
@@ -58,7 +85,7 @@ const Portfolio = ({ Data, Category, FilterCategory }) => {
                 Category.map((i) => {
                   return (
                     <li className="select-item">
-                      <button onClick={() => OnFilter(i)}>{i}</button>
+                      <button onClick={() => OnFilter(i)} data-select-item>{i}</button>
                     </li>
                   );
                 })

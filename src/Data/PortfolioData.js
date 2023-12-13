@@ -14,7 +14,7 @@ const PortfolioData = [
         title: 'Finance',
         img: Project1,
         type: 'Web development',
-        category: ''
+        category: 'Web development'
     },
     {
         id: 1,

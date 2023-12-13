@@ -4,7 +4,6 @@ import { Content, Sidebar, Navbar} from './sections'
 import { About, Blog, Contact, Home, Portfolio, Random, Resume } from "./Pages";
 import { Error404, Main } from './Components';
 import PortfolioData from './Data/PortfolioData';
-// import './script'
 import './App.css'
 
 const App = () => {
