@@ -74,7 +74,7 @@
    */
 
   /* font-family */
-  --ff-poppins: 'Poppins', sans-serif;
+  --ff-font: 'Poppins', 'Tajawal', sans-serif;
 
   /* font-size */
   --fs-1: 24px;
@@ -153,7 +153,7 @@ input, textarea {
 
 :focus { outline-color: var(--orange-yellow-crayola); }
 
-html { font-family: var(--ff-poppins); }
+html { font-family: var(--ff-font); }
 
 body { background: var(--smoky-black); color: #ffffff3b !important }
 
@@ -490,9 +490,6 @@ main {
 .navbar-link.active { color: var(--orange-yellow-crayola); }
 
 
-
-
-
 /*-----------------------------------*\
   #ABOUT
 \*-----------------------------------*/
@@ -757,9 +754,6 @@ main {
 }
 
 .clients-item img:hover { filter: grayscale(0); }
-
-
-
 
 
 /*-----------------------------------*\
@@ -1224,8 +1218,37 @@ textarea.form-input::-webkit-resizer { display: none; }
 .form-btn:disabled:hover::before { background: var(--bg-gradient-jet); }
 
 
+/*-----------------------------------*\
+  #TOASTER
+\*-----------------------------------*/
+.custom-toast {
+  border-radius: 30px;      
+  background: #111112;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
 
+.custom-toast-body {
+  font-size: 14px;
+  font-weight: 500;
+}
 
+.sending-animation {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+.sending-animation .dots::after {
+  content: '';
+  animation: dots 1s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
 
 /*-----------------------------------*\
   #RESPONSIVE
@@ -1471,6 +1494,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     display: block;
     flex-grow: 1;
     width: 35px;
+    padding-top: 16px;
   }
 
   /* clients */
@@ -1618,6 +1642,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     color: var(--light-gray);
     font-size: var(--fs-5);
     transition: var(--transition-1);
+    text-transform: capitalize;
   }
 
   .filter-item button:hover { color: var(--light-gray-70); }

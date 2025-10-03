@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
+import { useEffect } from "react";
 
 const Navbar = () => {
   return (
@@ -8,39 +9,55 @@ const Navbar = () => {
       <nav className="navbar">
         <ul className="navbar-list">
           <li className="navbar-item">
-            <Link to={'/'}>
-              <button className="navbar-link  active" data-nav-link>
-                About
-              </button>
-            </Link>
+            <NavLink
+              to={"/"}
+              end
+              className={({ isActive }) =>
+                isActive ? "navbar-link active" : "navbar-link"
+              }
+            >
+              About
+            </NavLink>
           </li>
           <li className="navbar-item">
-            <Link to={'/resume'}>
-              <button className="navbar-link" data-nav-link>
-                Resume
-              </button>
-            </Link>
+            <NavLink
+              to={"/resume"}
+              className={({ isActive }) =>
+                isActive ? "navbar-link active" : "navbar-link"
+              }
+            >
+              Resume
+            </NavLink>
           </li>
           <li className="navbar-item">
-            <Link to={'/portfolio'}>
-              <button className="navbar-link" data-nav-link>
-                Portfolio
-              </button>
-            </Link>
+            <NavLink
+              to={"/portfolio"}
+              className={({ isActive }) =>
+                isActive ? "navbar-link active" : "navbar-link"
+              }
+            >
+              Portfolio
+            </NavLink>
           </li>
           <li className="navbar-item">
-            <Link to={'/blog'}>
-              <button className="navbar-link" data-nav-link>
-                Blog
-              </button>
-            </Link>
+            <NavLink
+              to={"/blog"}
+              className={({ isActive }) =>
+                isActive ? "navbar-link active" : "navbar-link"
+              }
+            >
+              Blog
+            </NavLink>
           </li>
           <li className="navbar-item">
-            <Link to={'/contact'}>
-              <button className="navbar-link" data-nav-link>
-                Contact
-              </button>
-            </Link>
+            <NavLink
+              to={"/contact"}
+              className={({ isActive }) =>
+                isActive ? "navbar-link active" : "navbar-link"
+              }
+            >
+              Contact
+            </NavLink>
           </li>
         </ul>
       </nav>

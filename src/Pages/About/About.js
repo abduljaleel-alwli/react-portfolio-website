@@ -1,355 +1,203 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import IconDesign from '../../assets/images/icon-design.svg'
-import IconDev from '../../assets/images/icon-dev.svg'
-import IconApp from '../../assets/images/icon-app.svg'
-import IconPhoto from '../../assets/images/icon-photo.svg'
-import Avatar1 from '../../assets/images/avatar-1.png'
-import Avatar2 from '../../assets/images/avatar-2.png'
-import Avatar3 from '../../assets/images/avatar-3.png'
-import Avatar4 from '../../assets/images/avatar-4.png'
-import IconQuote from '../../assets/images/icon-quote.svg'
-import Iogo1Ccolor from '../../assets/images/logo-1-color.png'
-import Iogo2Ccolor from '../../assets/images/logo-2-color.png'
-import Iogo3Ccolor from '../../assets/images/logo-3-color.png'
-import Iogo4Ccolor from '../../assets/images/logo-4-color.png'
-import Iogo5Ccolor from '../../assets/images/logo-5-color.png'
-import Iogo6Ccolor from '../../assets/images/logo-6-color.png'
-// import '../../script'
+import IconQuote from "../../assets/images/icon-quote.svg";
+
+import { useEffect } from "react";
 import "./About.css";
-import { useEffect } from 'react'
+import { LazyLoadImage } from "react-lazy-load-image-component";
+import SkeletonAbout from "../../Components/Pages/About/SkeletonAbout";
+import Skeleton from "react-loading-skeleton";
 
-const About = () => {
-
-  useEffect(() =>{
-
-    const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
+const About = ({ aboutData, aboutLoading, aboutError }) => {
+  useEffect(() => {
+    const testimonialsItem = document.querySelectorAll(
+      "[data-testimonials-item]"
+    );
     const modalContainer = document.querySelector("[data-modal-container]");
     const overlay = document.querySelector("[data-overlay]");
-
-    // modal variable
     const modalImg = document.querySelector("[data-modal-img]");
     const modalTitle = document.querySelector("[data-modal-title]");
     const modalText = document.querySelector("[data-modal-text]");
-
-    // testimonials variables
+    const modalTime = document.querySelector("[data-modal-time]");
     const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
 
+    if (!modalContainer || !overlay || !modalCloseBtn) return; // 🔥 مهم جداً
 
-    console.log(testimonialsItem);
-    
-    // modal toggle function
     const testimonialsModalFunc = function () {
       modalContainer.classList.toggle("active");
       overlay.classList.toggle("active");
-    }
+    };
 
-    // add click event to all modal items
     for (let i = 0; i < testimonialsItem.length; i++) {
-
       testimonialsItem[i].addEventListener("click", function () {
-
         modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
         modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-        modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-        modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
+        modalTitle.innerHTML = this.querySelector(
+          "[data-testimonials-title]"
+        ).innerHTML;
+
+        modalTime.innerHTML = this.querySelector(
+          "[data-testimonials-time]"
+        ).innerHTML;
+
+        modalText.innerHTML = this.querySelector(
+          "[data-testimonials-text]"
+        ).innerHTML;
 
         testimonialsModalFunc();
-
       });
-
     }
 
-    // add click event to modal close button
     modalCloseBtn.addEventListener("click", testimonialsModalFunc);
     overlay.addEventListener("click", testimonialsModalFunc);
 
-
-  }, [])
+    // تنظيف عند الخروج
+    return () => {
+      modalCloseBtn.removeEventListener("click", testimonialsModalFunc);
+      overlay.removeEventListener("click", testimonialsModalFunc);
+    };
+  }, [aboutLoading]);
 
   return (
     <>
       {/* #ABOUT */}
       <article className="about  active" data-page="about">
         <header>
-          <h2 className="h2 article-title">About me</h2>
+          <h2 className="h2 article-title">
+            {aboutLoading
+              ? <Skeleton width={180} height={27} />
+              : aboutError
+              ? "Error"
+              : aboutData?.about?.title || "No data"}
+          </h2>
         </header>
-        <section className="about-text">
-          <p>
-            I'm Creative Director and UI/UX Designer from Sydney, Australia,
-            working in web development and print media. I enjoy turning complex
-            problems into simple, beautiful and intuitive designs.
-          </p>
-          <p>
-            My job is to build your website so that it is functional and
-            user-friendly but at the same time attractive. Moreover, I add
-            personal touch to your product and make sure that is eye-catching
-            and easy to use. My aim is to bring across your message and identity
-            in the most creative way. I created web design for many famous brand
-            companies.
-          </p>
-        </section>
 
-        {/* service */}
-        <section className="service">
-          <h3 className="h3 service-title">What i'm doing</h3>
-          <ul className="service-list">
-            <li className="service-item">
-              <div className="service-icon-box">
-                <img
-                  src={IconDesign}
-                  alt="design icon"
-                  width="40"
-                />
-              </div>
-              <div className="service-content-box">
-                <h4 className="h4 service-item-title">Web design</h4>
-                <p className="service-item-text">
-                  The most modern and high-quality design made at a professional
-                  level.
-                </p>
-              </div>
-            </li>
-            <li className="service-item">
-              <div className="service-icon-box">
-                <img
-                  src={IconDev}
-                  alt="Web development icon"
-                  width="40"
-                />
-              </div>
-              <div className="service-content-box">
-                <h4 className="h4 service-item-title">Web development</h4>
-                <p className="service-item-text">
-                  High-quality development of sites at the professional level.
-                </p>
-              </div>
-            </li>
-            <li className="service-item">
-              <div className="service-icon-box">
-                <img
-                  src={IconApp}
-                  alt="mobile app icon"
-                  width="40"
-                />
-              </div>
-              <div className="service-content-box">
-                <h4 className="h4 service-item-title">Mobile apps</h4>
-                <p className="service-item-text">
-                  Professional development of applications for iOS and Android.
-                </p>
-              </div>
-            </li>
-            <li className="service-item">
-              <div className="service-icon-box">
-                <img
-                  src={IconPhoto}
-                  alt="camera icon"
-                  width="40"
-                />
-              </div>
-              <div className="service-content-box">
-                <h4 className="h4 service-item-title">Photography</h4>
-                <p className="service-item-text">
-                  I make high-quality photos of any category at a professional
-                  level.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </section>
+        {/* حالة التحميل */}
+        {aboutLoading ? (
+          <SkeletonAbout />
+        ) : (
+          <>
+            <section className="about-text">
+              {aboutData.about.aboutText.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </section>
 
-        {/* testimonials */}
-        <section className="testimonials">
-          <h3 className="h3 testimonials-title">Testimonials</h3>
-          <ul className="testimonials-list has-scrollbar">
-            <li className="testimonials-item">
-              <div className="content-card" data-testimonials-item>
-                <figure className="testimonials-avatar-box">
-                  <img
-                    src={Avatar1}
-                    alt="Daniel lewis"
-                    width="60"
-                    data-testimonials-avatar
-                  />
-                </figure>
-                <h4
-                  className="h4 testimonials-item-title"
-                  data-testimonials-title
-                >
-                  Daniel lewis
-                </h4>
-                <div className="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                </div>
-              </div>
-            </li>
-            <li className="testimonials-item">
-              <div className="content-card" data-testimonials-item>
-                <figure className="testimonials-avatar-box">
-                  <img
-                    src={Avatar2}
-                    alt="Jessica miller"
-                    width="60"
-                    data-testimonials-avatar
-                  />
-                </figure>
-                <h4
-                  className="h4 testimonials-item-title"
-                  data-testimonials-title
-                >
-                  Jessica miller
-                </h4>
-                <div className="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                </div>
-              </div>
-            </li>
-            <li className="testimonials-item">
-              <div className="content-card" data-testimonials-item>
-                <figure className="testimonials-avatar-box">
-                  <img
-                    src={Avatar3}
-                    alt="Emily evans"
-                    width="60"
-                    data-testimonials-avatar
-                  />
-                </figure>
-                <h4
-                  className="h4 testimonials-item-title"
-                  data-testimonials-title
-                >
-                  Emily evans
-                </h4>
-                <div className="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                </div>
-              </div>
-            </li>
-            <li className="testimonials-item">
-              <div className="content-card" data-testimonials-item>
-                <figure className="testimonials-avatar-box">
-                  <img
-                    src={Avatar4}
-                    alt="Henry william"
-                    width="60"
-                    data-testimonials-avatar
-                  />
-                </figure>
-                <h4
-                  className="h4 testimonials-item-title"
-                  data-testimonials-title
-                >
-                  Henry william
-                </h4>
-                <div className="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </section>
+            {/* service */}
+            <section className="service">
+              <h3 className="h3 service-title">What i'm doing</h3>
+              <ul className="service-list">
+                {aboutData.services.map((service, idx) => (
+                  <li className="service-item" key={idx}>
+                    <div className="service-icon-box">
+                      <LazyLoadImage
+                        src={service.icon}
+                        alt={service.title}
+                        width="40"
+                      />
+                    </div>
+                    <div className="service-content-box">
+                      <h4 className="h4 service-item-title">{service.title}</h4>
+                      <p className="service-item-text">{service.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-        {/* testimonials modal */}
-        <div className="modal-container" data-modal-container>
-          <div className="overlay" data-overlay></div>
-          <section className="testimonials-modal">
-            <button className="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-            <div className="modal-img-wrapper">
-              <figure className="modal-avatar-box">
-                <img
-                  src={Avatar1}
-                  alt="Daniel lewis"
-                  width="80"
-                  data-modal-img
-                />
-              </figure>
-              <img src={IconQuote} alt="quote icon" />
+            {/* testimonials */}
+            <section className="testimonials">
+              <h3 className="h3 testimonials-title">Testimonials</h3>
+              <ul className="testimonials-list has-scrollbar">
+                {aboutData.testimonials.map((testimonial, idx) => (
+                  <li className="testimonials-item" key={idx}>
+                    <div className="content-card" data-testimonials-item>
+                      <figure className="testimonials-avatar-box">
+                        <LazyLoadImage
+                          src={testimonial.avatar}
+                          alt={testimonial.name}
+                          width="60"
+                          data-testimonials-avatar
+                        />
+                      </figure>
+                      <h4
+                        className="h4 testimonials-item-title"
+                        data-testimonials-title
+                      >
+                        {testimonial.name}
+                      </h4>
+                      <time
+                        dateTime={testimonial.date}
+                        data-testimonials-time
+                        style={{ display: "none" }}
+                      >
+                        {testimonial.date}
+                      </time>
+                      <div className="testimonials-text" data-testimonials-text>
+                        <p>{testimonial.feedback}</p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* testimonials modal */}
+            <div className="modal-container" data-modal-container>
+              <div className="overlay" data-overlay></div>
+              <section className="testimonials-modal">
+                <button className="modal-close-btn" data-modal-close-btn>
+                  <ion-icon name="close-outline"></ion-icon>
+                </button>
+                <div className="modal-img-wrapper">
+                  <figure className="modal-avatar-box">
+                    <img src="" alt="Daniel lewis" width="80" data-modal-img />
+                  </figure>
+                  <img src={IconQuote} alt="quote icon" />
+                </div>
+                <div className="modal-content">
+                  <h4 className="h3 modal-title" data-modal-title>
+                    Daniel lewis
+                  </h4>
+                  <time dateTime="2021-06-14" data-modal-time>
+                    14 June, 2021
+                  </time>
+                  <div data-modal-text>
+                    <p>
+                      Richard was hired to create a corporate identity. We were
+                      very pleased with the work done. She has a lot of
+                      experience and is very concerned about the needs of
+                      client. Lorem ipsum dolor sit amet, ullamcous cididt
+                      consectetur adipiscing elit, seds do et eiusmod tempor
+                      incididunt ut laborels dolore magnarels alia.
+                    </p>
+                  </div>
+                </div>
+              </section>
             </div>
-            <div className="modal-content">
-              <h4 className="h3 modal-title" data-modal-title>
-                Daniel lewis
-              </h4>
-              <time datetime="2021-06-14">14 June, 2021</time>
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very
-                  pleased with the work done. She has a lot of experience and is
-                  very concerned about the needs of client. Lorem ipsum dolor
-                  sit amet, ullamcous cididt consectetur adipiscing elit, seds
-                  do et eiusmod tempor incididunt ut laborels dolore magnarels
-                  alia.
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
 
-        {/* clients */}
-        <section className="clients">
-          <h3 className="h3 clients-title">Clients</h3>
-          <ul className="clients-list has-scrollbar">
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo1Ccolor} alt="client logo" />
-              </a>
-            </li>
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo2Ccolor} alt="client logo" />
-              </a>
-            </li>
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo3Ccolor} alt="client logo" />
-              </a>
-            </li>
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo4Ccolor} alt="client logo" />
-              </a>
-            </li>
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo5Ccolor} alt="client logo" />
-              </a>
-            </li>
-            <li className="clients-item">
-              <a href="#">
-                <img src={Iogo6Ccolor} alt="client logo" />
-              </a>
-            </li>
-          </ul>
-        </section>
+            {/* clients */}
+            <section className="clients">
+              <h3 className="h3 clients-title">Clients</h3>
+              <ul className="clients-list has-scrollbar">
+                {aboutData.clients.map((client, idx) => (
+                  <li className="clients-item" key={idx}>
+                    <a href={client.url || "#"}>
+                      <LazyLoadImage src={client.logo} alt={client.name} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
+
+        {/* حالة الخطأ */}
+        {aboutError && <p style={{ color: "red" }}>{aboutError}</p>}
+
+        {/* حالة عدم وجود بيانات */}
+        {!aboutLoading && !aboutError && !aboutData?.about && (
+          <p>No data available.</p>
+        )}
       </article>
     </>
   );
