@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { blogRssBaseUrl } from "../../config/api";
 import { SkeletonBlogCard } from "../../Components";
-import { SkeletonTheme } from "react-loading-skeleton";
 
 import axios from "axios";
 import "./Blog.css";

@@ -1,5 +1,4 @@
 // == Components
-import SkeletonBlogCard from './Pages/Blog/SkeletonBlogCard';
 export { default as Main} from './Main/Main'
 // == Components
 

@@ -1,6 +1,5 @@
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "./Navbar.css";
-import { useEffect } from "react";
 
 const Navbar = () => {
   return (

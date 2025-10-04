@@ -5,7 +5,6 @@ import axios from "axios";
 import { baseUrl } from "../../config/api";
 import "./Portfolio.css";
 import { SkeletonCategory, SkeletonProjectCard } from "../../Components";
-import { SkeletonTheme } from "react-loading-skeleton";
 
 const Portfolio = () => {
   // Portfolio data state
